@@ -43,54 +43,158 @@ body {
   display: none !important;
 }
 
-/* ---- Title screen ---- */
-.game-title {
+/* ---- Dashboard ---- */
+#screen-dash {
+  justify-content: flex-start;
+  padding: 4vh 16px 3vh;
+  gap: 2vh;
+  overflow-y: auto;
+}
+
+.dash-title {
+  font-size: clamp(28px, 9vw, 44px);
+  line-height: 1.05;
+  text-align: center;
+  color: #f7a11a;
+  -webkit-text-stroke: 2px #8a4d12;
+  text-shadow: 0 4px 0 #8a4d12;
+  letter-spacing: 1px;
+}
+
+.star-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fdfdf6;
+  border: 3px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 8px 16px 4px;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
+}
+
+.star-total {
+  font-size: clamp(20px, 6vw, 26px);
+  color: #6b4a2b;
+}
+
+.star-goal {
+  font-family: "Patrick Hand", cursive;
+  font-size: clamp(14px, 4vw, 17px);
+  color: #b0722f;
+}
+
+#level-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+}
+
+.level-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4vh;
-  font-weight: 400;
+  gap: 4px;
+  padding: 12px 8px 10px;
+  background: #fdfdf6;
+  border: 3px solid #2a2a2a;
+  border-radius: 14px;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.25);
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.08s;
+  animation: card-in 0.3s ease-out;
 }
 
-.game-title span {
-  font-size: clamp(48px, 16vw, 88px);
-  line-height: 1;
-  color: #f7a11a;
-  -webkit-text-stroke: 3px #8a4d12;
-  text-shadow: 0 5px 0 #8a4d12;
+@keyframes card-in {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.level-card:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.level-card.locked {
+  background: #d8d8cd;
+  opacity: 0.75;
+  cursor: default;
+}
+
+.card-icon {
+  font-size: clamp(30px, 9vw, 42px);
+  line-height: 1.1;
+}
+
+.card-name {
+  font-size: clamp(13px, 3.6vw, 16px);
+  color: #6b4a2b;
+  text-align: center;
+}
+
+.card-stars {
+  font-size: clamp(13px, 3.6vw, 16px);
+  color: #f0a132;
   letter-spacing: 2px;
 }
 
-.tap-to-start {
-  margin-top: 8vh;
+.card-grade {
+  position: absolute;
+  top: -10px;
+  right: -6px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 4px;
+  border-radius: 50%;
+  border: 3px solid #2a2a2a;
+  background: #63d7e2;
+  color: #123;
+  font-size: 18px;
+  transform: rotate(8deg);
+}
+
+.card-grade[data-grade="S"] {
+  background: #f7a11a;
+}
+
+#stage2-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 8px 8px;
+  background: #4b4b44;
+  border: 3px solid #2a2a2a;
+  border-radius: 14px;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.35);
   font-family: inherit;
-  font-size: clamp(20px, 6vw, 30px);
-  color: #fff;
-  -webkit-text-stroke: 1px #3c5511;
-  text-shadow: 0 3px 0 #3c5511;
-  background: none;
-  border: none;
   cursor: pointer;
-  animation: pulse 1.2s ease-in-out infinite;
 }
 
-@keyframes pulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.08); opacity: 0.75; }
+.stage2-label {
+  font-size: clamp(18px, 5.5vw, 24px);
+  color: #cfcfc2;
+  letter-spacing: 2px;
 }
 
-/* ---- Stage intro ---- */
-.stage-label {
-  font-family: "Anton", "Arial Black", sans-serif;
-  font-size: clamp(44px, 14vw, 76px);
-  color: #111;
-  letter-spacing: 1px;
-  animation: stage-pop 0.5s ease-out;
+.stage2-lock {
+  font-size: clamp(18px, 5.5vw, 24px);
 }
 
-@keyframes stage-pop {
-  from { transform: scale(0.3); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
+#stage2-card.stage2-ready {
+  background: #f0a132;
+  border-color: #8a4d12;
+  box-shadow: 0 5px 0 #8a4d12;
+}
+
+#stage2-card.stage2-ready .stage2-label {
+  color: #fff;
 }
 
 /* ---- Instruction card ---- */
@@ -104,6 +208,16 @@ body {
   box-shadow: 0 8px 0 rgba(0, 0, 0, 0.25);
   cursor: pointer;
   animation: stage-pop 0.35s ease-out;
+}
+
+@keyframes stage-pop {
+  from { transform: scale(0.3); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.08); opacity: 0.75; }
 }
 
 .instr-tab {
@@ -120,15 +234,15 @@ body {
   transform: rotate(-3deg);
 }
 
-.instr-stage {
-  font-size: clamp(34px, 10vw, 46px);
+.instr-name {
+  font-size: clamp(30px, 9vw, 42px);
   color: #6b4a2b;
   margin-bottom: 14px;
 }
 
 .instr-text {
   font-family: "Patrick Hand", cursive;
-  font-size: clamp(20px, 6vw, 26px);
+  font-size: clamp(19px, 5.5vw, 24px);
   line-height: 1.25;
   color: #b0722f;
 }
@@ -151,11 +265,9 @@ body {
   justify-content: flex-end;
 }
 
-#scene {
-  position: relative;
+#game-canvas {
   flex: 1;
   width: 100%;
-  overflow: hidden;
   /* classroom floor: light green planks */
   background: repeating-linear-gradient(
     180deg,
@@ -163,58 +275,15 @@ body {
     #c5db93 34px 36px
   );
   border-bottom: 5px solid #111;
-}
-
-#boy-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-#scene.shake {
-  animation: shake 0.4s linear;
-}
-
-@keyframes shake {
-  0%, 100% { transform: translate(0, 0); }
-  20% { transform: translate(-8px, 4px); }
-  40% { transform: translate(8px, -4px); }
-  60% { transform: translate(-6px, 2px); }
-  80% { transform: translate(6px, -2px); }
-}
-
-#timer {
-  position: absolute;
-  top: 12px;
-  left: 16px;
-  z-index: 2;
-  font-family: "Anton", "Arial Black", sans-serif;
-  font-size: clamp(26px, 8vw, 40px);
-  color: #111;
-}
-
-#timer.low {
-  color: #cf2f1d;
-  animation: pulse 0.5s ease-in-out infinite;
-}
-
-.stage-corner {
-  position: absolute;
-  top: 12px;
-  right: 16px;
-  z-index: 2;
-  font-family: "Anton", "Arial Black", sans-serif;
-  font-size: clamp(26px, 8vw, 40px);
-  color: #111;
+  touch-action: none;
 }
 
 #controls {
   display: flex;
   gap: 10px;
   width: 100%;
-  height: 24%;
-  min-height: 120px;
+  height: 22%;
+  min-height: 110px;
   padding: 10px;
   background: #000;
 }
@@ -230,6 +299,7 @@ body {
   outline-offset: -8px;
   cursor: pointer;
   transition: transform 0.05s;
+  font-family: inherit;
 }
 
 .ctrl:active {
@@ -240,13 +310,19 @@ body {
   background: #cf4436;
 }
 
+.ctrl.yellow {
+  background: #f0a132;
+}
+
 .ctrl.blue {
   background: #4a8fd3;
 }
 
-.ctrl svg {
-  width: 60%;
-  max-height: 80%;
+.ctrl-label {
+  font-size: clamp(16px, 4.5vw, 22px);
+  color: #fff;
+  -webkit-text-stroke: 1px rgba(0, 0, 0, 0.4);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
   pointer-events: none;
 }
 
@@ -259,13 +335,13 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 18px;
-  background: rgba(0, 0, 0, 0.55);
+  gap: 14px;
+  background: rgba(0, 0, 0, 0.6);
   text-align: center;
 }
 
 .overlay-title {
-  font-size: clamp(44px, 14vw, 72px);
+  font-size: clamp(40px, 12vw, 64px);
   animation: stage-pop 0.4s ease-out;
 }
 
@@ -281,44 +357,6 @@ body {
   text-shadow: 0 5px 0 #2c4d0b;
 }
 
-.overlay-sub {
-  font-family: "Patrick Hand", cursive;
-  font-size: clamp(20px, 6vw, 26px);
-  color: #fff;
-}
-
-.overlay-btn {
-  font-family: inherit;
-  font-size: clamp(22px, 7vw, 30px);
-  color: #fff;
-  background: #f0a132;
-  border: 4px solid #8a4d12;
-  border-radius: 14px;
-  box-shadow: 0 5px 0 #8a4d12;
-  padding: 14px 26px 8px;
-  cursor: pointer;
-}
-
-.overlay-btn:active {
-  transform: translateY(4px);
-  box-shadow: 0 1px 0 #8a4d12;
-}
-
-.btn-row {
-  display: flex;
-  gap: 18px;
-}
-
-.overlay-btn.stop {
-  background: #cf4436;
-  border-color: #5a1005;
-  box-shadow: 0 5px 0 #5a1005;
-}
-
-.overlay-btn.stop:active {
-  box-shadow: 0 1px 0 #5a1005;
-}
-
 .dev-title {
   font-size: clamp(30px, 9vw, 48px);
   line-height: 1.15;
@@ -328,8 +366,82 @@ body {
   padding: 0 12px;
 }
 
-.dealer-title {
-  font-size: clamp(32px, 10vw, 52px);
-  line-height: 1.15;
-  padding: 0 12px;
+.grade-badge {
+  width: 84px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 8px;
+  border-radius: 50%;
+  border: 5px solid #2a2a2a;
+  background: #63d7e2;
+  color: #123;
+  font-size: 46px;
+  transform: rotate(-6deg);
+  animation: stage-pop 0.5s ease-out;
+}
+
+.grade-badge[data-grade="S"] {
+  background: #f7a11a;
+  color: #fff;
+  -webkit-text-stroke: 1px #8a4d12;
+}
+
+.result-stars {
+  font-size: clamp(26px, 8vw, 36px);
+  color: #f7a11a;
+  letter-spacing: 4px;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.4);
+}
+
+.overlay-sub {
+  font-family: "Patrick Hand", cursive;
+  font-size: clamp(19px, 5.5vw, 25px);
+  color: #fff;
+  padding: 0 20px;
+}
+
+.btn-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.overlay-btn {
+  font-family: inherit;
+  font-size: clamp(19px, 5.5vw, 26px);
+  color: #fff;
+  background: #f0a132;
+  border: 4px solid #8a4d12;
+  border-radius: 14px;
+  box-shadow: 0 5px 0 #8a4d12;
+  padding: 12px 26px 6px;
+  cursor: pointer;
+}
+
+.overlay-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #8a4d12;
+}
+
+.overlay-btn.brag {
+  background: #4a8fd3;
+  border-color: #15325a;
+  box-shadow: 0 5px 0 #15325a;
+}
+
+.overlay-btn.brag:active {
+  box-shadow: 0 1px 0 #15325a;
+}
+
+.overlay-btn.menu {
+  background: #7a7a70;
+  border-color: #3d3d38;
+  box-shadow: 0 5px 0 #3d3d38;
+}
+
+.overlay-btn.menu:active {
+  box-shadow: 0 1px 0 #3d3d38;
 }
