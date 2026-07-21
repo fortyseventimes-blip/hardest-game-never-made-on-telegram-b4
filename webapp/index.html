@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Silly Sleepy Boy</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Anton&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Title screen -->
+    <section id="screen-title" class="screen">
+      <h1 class="game-title">
+        <span>SILLY</span>
+        <span>SLEEPY</span>
+        <span>BOY</span>
+      </h1>
+      <button id="btn-start" class="tap-to-start">TAP TO START</button>
+    </section>
+
+    <!-- Stage intro flash -->
+    <section id="screen-stage" class="screen hidden">
+      <div class="stage-label">STAGE <span id="stage-number">1</span></div>
+    </section>
+
+    <!-- Instruction card -->
+    <section id="screen-instruction" class="screen hidden">
+      <div class="instr-card">
+        <div class="instr-tab">Instruction</div>
+        <h2 class="instr-stage">Stage <span id="stage-number-instr">1</span></h2>
+        <p class="instr-text">
+          Tap the LEFT or RIGHT arrows to balance the boy's head, for as long
+          as you can!
+        </p>
+        <p class="instr-text instr-goal">
+          Survive <span id="instr-seconds">10</span> seconds!
+        </p>
+        <div class="instr-begin">TAP TO BEGIN</div>
+      </div>
+    </section>
+
+    <!-- Gameplay -->
+    <section id="screen-play" class="screen hidden">
+      <div id="scene">
+        <div id="timer">10.0</div>
+        <div class="stage-corner">STAGE <span id="stage-number-corner">1</span></div>
+
+        <svg id="boy-svg" viewBox="0 0 400 430" preserveAspectRatio="xMidYMax meet">
+          <!-- classroom props -->
+          <g id="props">
+            <circle cx="48" cy="40" r="30" fill="#fff" stroke="#5a3d20" stroke-width="3" />
+            <path d="M48 10 A30 30 0 0 1 48 70 Z" fill="#e94f4f" stroke="#5a3d20" stroke-width="3" />
+            <path d="M48 10 A30 30 0 0 0 48 70 Z" fill="#4a8fd3" stroke="#5a3d20" stroke-width="2" opacity="0.6" />
+            <rect x="300" y="30" width="90" height="14" fill="#8b5a2b" stroke="#5a3d20" stroke-width="3" />
+            <rect x="310" y="44" width="10" height="40" fill="#8b5a2b" stroke="#5a3d20" stroke-width="2" />
+            <rect x="370" y="44" width="10" height="40" fill="#8b5a2b" stroke="#5a3d20" stroke-width="2" />
+            <path d="M330 250 L365 250 L347 220 Z" fill="#3f7fd6" stroke="#5a3d20" stroke-width="3" />
+            <rect x="330" y="285" width="52" height="18" rx="6" fill="#f08faf" stroke="#5a3d20" stroke-width="3" transform="rotate(-8 356 294)" />
+          </g>
+
+          <!-- body (static) -->
+          <g id="body">
+            <path d="M150 430 L150 340 Q150 315 175 312 L225 312 Q250 315 250 340 L250 430 Z"
+                  fill="#3fae4e" stroke="#5a3d20" stroke-width="4" />
+            <rect x="168" y="316" width="14" height="70" fill="#f0a132" stroke="#5a3d20" stroke-width="2.5" />
+            <rect x="218" y="316" width="14" height="70" fill="#f0a132" stroke="#5a3d20" stroke-width="2.5" />
+            <!-- arm + spoon -->
+            <path d="M245 340 Q290 345 292 370 L278 382 Q260 365 240 362 Z"
+                  fill="#3fae4e" stroke="#5a3d20" stroke-width="3.5" />
+            <circle cx="288" cy="378" r="14" fill="#f2c79a" stroke="#5a3d20" stroke-width="3" />
+            <rect x="284" y="330" width="7" height="45" rx="3" fill="#b9c2c9" stroke="#5a3d20" stroke-width="2.5" />
+            <ellipse cx="287.5" cy="326" rx="10" ry="13" fill="#cfd8de" stroke="#5a3d20" stroke-width="2.5" />
+          </g>
+
+          <!-- head (rotates around neck pivot 200,310) -->
+          <g id="head">
+            <circle cx="200" cy="190" r="112" fill="#f2c79a" stroke="#5a3d20" stroke-width="4" />
+            <ellipse cx="90" cy="200" rx="14" ry="20" fill="#f2c79a" stroke="#5a3d20" stroke-width="3.5" />
+            <ellipse cx="310" cy="200" rx="14" ry="20" fill="#f2c79a" stroke="#5a3d20" stroke-width="3.5" />
+            <!-- hair with zigzag fringe -->
+            <path d="M92 175
+                     Q88 78 200 76 Q312 78 308 175
+                     L286 152 L268 172 L248 148 L228 168 L208 146
+                     L188 168 L168 148 L148 172 L130 152 L112 175 Z"
+                  fill="#e8641b" stroke="#5a3d20" stroke-width="4" />
+            <!-- eyebrows -->
+            <path d="M128 158 Q150 148 172 154" fill="none" stroke="#c94e10" stroke-width="7" stroke-linecap="round" />
+            <path d="M228 154 Q250 148 272 158" fill="none" stroke="#c94e10" stroke-width="7" stroke-linecap="round" />
+            <!-- droopy eyes -->
+            <g id="eyes">
+              <ellipse cx="152" cy="192" rx="21" ry="13" fill="#fff" stroke="#5a3d20" stroke-width="3" />
+              <ellipse cx="248" cy="192" rx="21" ry="13" fill="#fff" stroke="#5a3d20" stroke-width="3" />
+              <circle cx="152" cy="196" r="6" fill="#5a3d20" />
+              <circle cx="248" cy="196" r="6" fill="#5a3d20" />
+              <path d="M131 188 Q152 176 173 188 L173 182 Q152 170 131 182 Z" fill="#f2c79a" />
+              <path d="M227 188 Q248 176 269 188 L269 182 Q248 170 227 182 Z" fill="#f2c79a" />
+              <path d="M131 187 Q152 176 173 187" fill="none" stroke="#5a3d20" stroke-width="3.5" stroke-linecap="round" />
+              <path d="M227 187 Q248 176 269 187" fill="none" stroke="#5a3d20" stroke-width="3.5" stroke-linecap="round" />
+            </g>
+            <!-- nose + snot -->
+            <ellipse cx="200" cy="228" rx="17" ry="13" fill="#e8b184" stroke="#5a3d20" stroke-width="3" />
+            <circle cx="193" cy="231" r="2.6" fill="#5a3d20" />
+            <circle cx="207" cy="231" r="2.6" fill="#5a3d20" />
+            <path id="snot-l" d="M192 236 q-3 14 0 24 q4 6 6 0 q2 -10 -1 -24 Z" fill="#dceef7" stroke="#9fc4d8" stroke-width="1.5" opacity="0.95" />
+            <path id="snot-r" d="M206 236 q-2 10 1 18 q4 6 6 0 q1 -8 -2 -18 Z" fill="#dceef7" stroke="#9fc4d8" stroke-width="1.5" opacity="0.95" />
+            <!-- mouth -->
+            <path d="M188 272 Q196 266 204 272 Q212 278 220 272" fill="none" stroke="#5a3d20" stroke-width="4" stroke-linecap="round" />
+          </g>
+
+          <!-- desk + plate in front -->
+          <g id="desk">
+            <rect x="40" y="382" width="320" height="16" fill="#b07845" stroke="#5a3d20" stroke-width="3.5" />
+            <rect x="40" y="398" width="320" height="32" fill="#96602f" stroke="#5a3d20" stroke-width="3" />
+            <ellipse cx="200" cy="386" rx="80" ry="17" fill="#fff" stroke="#5a3d20" stroke-width="3.5" />
+            <ellipse cx="200" cy="384" rx="58" ry="10" fill="#f5c93f" stroke="#d99b1e" stroke-width="2" />
+            <ellipse cx="185" cy="383" rx="7" ry="2.5" fill="#f8dd7e" />
+            <ellipse cx="215" cy="386" rx="5" ry="2" fill="#f8dd7e" />
+          </g>
+        </svg>
+      </div>
+
+      <div id="controls">
+        <button id="btn-left" class="ctrl red">
+          <svg viewBox="0 0 120 80">
+            <path d="M52 14 L52 30 L104 30 L104 50 L52 50 L52 66 L14 40 Z"
+                  fill="#fff" stroke="#5a1d15" stroke-width="5" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button id="btn-right" class="ctrl blue">
+          <svg viewBox="0 0 120 80">
+            <path d="M68 14 L68 30 L16 30 L16 50 L68 50 L68 66 L106 40 Z"
+                  fill="#fff" stroke="#15325a" stroke-width="5" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Result overlays -->
+    <div id="overlay-fail" class="overlay hidden">
+      <div class="overlay-title fail-title">SPLASH!</div>
+      <div class="overlay-sub">He face-planted into the soup...</div>
+      <button class="overlay-btn" id="btn-retry">TRY AGAIN</button>
+    </div>
+
+    <div id="overlay-clear" class="overlay hidden">
+      <div class="overlay-title clear-title">STAGE CLEAR!</div>
+      <button class="overlay-btn" id="btn-next">NEXT STAGE</button>
+    </div>
+
+    <div id="overlay-win" class="overlay hidden">
+      <div class="overlay-title clear-title">YOU WIN!</div>
+      <div class="overlay-sub">All 5 stages survived. He can nap now.</div>
+      <button class="overlay-btn" id="btn-again">PLAY AGAIN</button>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
