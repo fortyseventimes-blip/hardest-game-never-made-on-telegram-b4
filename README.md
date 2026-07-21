@@ -28,6 +28,20 @@ https://fortyseventimes-blip.github.io/hardest-game-never-made-on-telegram-b4/
 If it 404s: repo Settings → Pages → Source: **GitHub Actions**, then re-run
 the "Deploy webapp to GitHub Pages" workflow.
 
+### Make the game open inside Telegram
+Add the Mini App launcher (menu button) and command list to your bot in one
+command — run it from a network that can reach `api.telegram.org` with
+`BOT_TOKEN` and `WEBAPP_URL` set in `.env`:
+```sh
+cd bot
+npm install
+npm run setup
+```
+This registers the **Play** menu button (pointing at the Pages URL above) and
+the `/play` + `/help` commands. Open `t.me/<yourbot>` and the Play button
+launches the game. Re-run it whenever `WEBAPP_URL` changes. (Equivalent to
+doing it by hand in @BotFather → Bot Settings → Menu Button.)
+
 ### Bot — Cloudflare Workers (webhook mode)
 The bot runs 24/7 as a Cloudflare Worker (`bot/src/worker.js`), no server
 needed. Local `npm run dev` still uses long polling (`bot/src/index.js`).
