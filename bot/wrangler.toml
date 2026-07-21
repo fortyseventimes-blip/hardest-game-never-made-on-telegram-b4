@@ -1,0 +1,9 @@
+name = "hardest-game-bot"
+main = "src/worker.js"
+compatibility_date = "2026-07-21"
+
+# BOT_TOKEN is a secret, never put it here.
+# Set it with: npx wrangler secret put BOT_TOKEN
+
+[vars]
+WEBAPP_URL = "https://fortyseventimes-blip.github.io/hardest-game-never-made-on-telegram-b4/"

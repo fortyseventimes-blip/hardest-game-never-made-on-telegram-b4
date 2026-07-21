@@ -3,6 +3,7 @@ this is the toughest game mini-app for telegram
 
 ## Structure
 - `bot/` — Telegram bot (grammY) that opens the mini app
+- `webapp/` — the game itself (static files, deployed to GitHub Pages)
 - `.env.example` — template for local environment variables
 
 ## Local setup
@@ -14,6 +15,42 @@ this is the toughest game mini-app for telegram
    npm run dev
    ```
 3. Send `/start` to your bot in Telegram.
+
+## Always-on deployment
+
+The app has two parts, each hosted for free:
+
+### Webapp — GitHub Pages
+Pushed automatically by `.github/workflows/deploy-pages.yml` on every push
+to `main` that touches `webapp/`. Live at:
+https://fortyseventimes-blip.github.io/hardest-game-never-made-on-telegram-b4/
+
+If it 404s: repo Settings → Pages → Source: **GitHub Actions**, then re-run
+the "Deploy webapp to GitHub Pages" workflow.
+
+### Bot — Cloudflare Workers (webhook mode)
+The bot runs 24/7 as a Cloudflare Worker (`bot/src/worker.js`), no server
+needed. Local `npm run dev` still uses long polling (`bot/src/index.js`).
+
+One-time setup (needs a free Cloudflare account):
+```sh
+cd bot
+npx wrangler login                 # opens browser to authorize
+npx wrangler secret put BOT_TOKEN  # paste the token from @BotFather
+npx wrangler deploy                # prints your worker URL
+```
+
+Then point Telegram at the worker (replace both placeholders):
+```sh
+curl "https://api.telegram.org/bot<BOT_TOKEN>/setWebhook?url=<WORKER_URL>"
+```
+
+Note: webhook mode and local polling are mutually exclusive. To develop
+locally again, remove the webhook first:
+```sh
+curl "https://api.telegram.org/bot<BOT_TOKEN>/deleteWebhook"
+```
+and re-run setWebhook when you're done.
 
 ## Secrets
 - Locally: `.env` (gitignored, never committed).

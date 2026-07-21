@@ -1,7 +1,9 @@
 import { config } from "dotenv";
 import { fileURLToPath } from "node:url";
-import { Bot, InlineKeyboard } from "grammy";
+import { Bot } from "grammy";
+import { setupHandlers } from "./handlers.js";
 
+// Local development entry point (long polling).
 // Load .env from the repo root regardless of where the bot is started from
 config({ path: fileURLToPath(new URL("../../.env", import.meta.url)) });
 
@@ -13,25 +15,7 @@ if (!BOT_TOKEN) {
 }
 
 const bot = new Bot(BOT_TOKEN);
-
-bot.command("start", async (ctx) => {
-  const keyboard = WEBAPP_URL
-    ? new InlineKeyboard().webApp("Play the hardest game", WEBAPP_URL)
-    : undefined;
-
-  await ctx.reply(
-    "Welcome to The Hardest Game Never Made!\nTap the button below to open the mini app.",
-    { reply_markup: keyboard }
-  );
-});
-
-bot.command("help", (ctx) =>
-  ctx.reply("Commands:\n/start - open the game\n/help - this message")
-);
-
-bot.catch((err) => {
-  console.error("Bot error:", err.error);
-});
+setupHandlers(bot, WEBAPP_URL);
 
 bot.start({
   onStart: (me) => console.log(`Bot @${me.username} is running`),
