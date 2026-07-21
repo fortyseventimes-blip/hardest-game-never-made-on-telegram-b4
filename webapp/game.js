@@ -14,8 +14,6 @@ const STAGES = [
   { time: 10, gravity: 2.4, noise: 0.9, impulse: 1.5 },
   { time: 13, gravity: 3.0, noise: 1.3, impulse: 1.4 },
   { time: 16, gravity: 3.8, noise: 1.8, impulse: 1.3 },
-  { time: 18, gravity: 4.6, noise: 2.4, impulse: 1.25 },
-  { time: 20, gravity: 5.6, noise: 3.0, impulse: 1.2 },
 ];
 
 const FAIL_ANGLE = 1.05; // rad (~60 deg) — past this the head is gone
@@ -30,7 +28,9 @@ const screens = {
 const overlays = {
   fail: document.getElementById("overlay-fail"),
   clear: document.getElementById("overlay-clear"),
-  win: document.getElementById("overlay-win"),
+  deal: document.getElementById("overlay-deal"),
+  dev: document.getElementById("overlay-dev"),
+  dealer: document.getElementById("overlay-dealer"),
 };
 
 const headEl = document.getElementById("head");
@@ -45,7 +45,30 @@ const state = {
   timeLeft: 0,
   lastTs: 0,
   rafId: 0,
+  levelsPlayed: 0, // levels reached this game (the "hand" you were dealt)
 };
+
+// ---- Best score (levels played in one game) ----
+const BEST_KEY = "ssb-best-levels";
+
+function getBest() {
+  try {
+    return Number(localStorage.getItem(BEST_KEY)) || 0;
+  } catch {
+    return 0;
+  }
+}
+
+function recordLevel(n) {
+  state.levelsPlayed = Math.max(state.levelsPlayed, n);
+  try {
+    if (state.levelsPlayed > getBest()) {
+      localStorage.setItem(BEST_KEY, String(state.levelsPlayed));
+    }
+  } catch {
+    // storage unavailable (private mode etc.) — best just isn't persisted
+  }
+}
 
 function show(name) {
   for (const [key, el] of Object.entries(screens)) {
@@ -78,6 +101,7 @@ function renderHead() {
 // ---- Flow ----
 function gotoStageIntro(stage) {
   state.stage = stage;
+  recordLevel(stage);
   state.phase = "intro";
   setStageNumbers(stage);
   hideOverlays();
@@ -175,7 +199,7 @@ function stageClear() {
   cancelAnimationFrame(state.rafId);
   if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
   if (state.stage >= STAGES.length) {
-    showOverlay("win");
+    showOverlay("deal");
   } else {
     showOverlay("clear");
   }
@@ -200,6 +224,7 @@ bindTap(document.getElementById("btn-left"), () => tap(-1));
 bindTap(document.getElementById("btn-right"), () => tap(1));
 
 document.getElementById("btn-start").addEventListener("click", () => {
+  state.levelsPlayed = 0;
   gotoStageIntro(1);
 });
 document.querySelector(".instr-card").addEventListener("click", () => {
@@ -210,6 +235,19 @@ document.getElementById("btn-retry").addEventListener("click", () => {
 });
 document.getElementById("btn-next").addEventListener("click", () => {
   gotoStageIntro(state.stage + 1);
+});
+document.getElementById("btn-hit").addEventListener("click", () => {
+  // "Deal" level 4 — it doesn't exist yet, but it counts as played
+  recordLevel(STAGES.length + 1);
+  showOverlay("dev");
+});
+document.getElementById("btn-dev-back").addEventListener("click", () => {
+  showOverlay("deal");
+});
+document.getElementById("btn-stop").addEventListener("click", () => {
+  document.getElementById("score-current").textContent = state.levelsPlayed;
+  document.getElementById("score-best").textContent = getBest();
+  showOverlay("dealer");
 });
 document.getElementById("btn-again").addEventListener("click", () => {
   hideOverlays();

@@ -151,9 +151,28 @@
       <button class="overlay-btn" id="btn-next">NEXT STAGE</button>
     </div>
 
-    <div id="overlay-win" class="overlay hidden">
-      <div class="overlay-title clear-title">YOU WIN!</div>
-      <div class="overlay-sub">All 5 stages survived. He can nap now.</div>
+    <!-- After stage 3: the dealer offers another card -->
+    <div id="overlay-deal" class="overlay hidden">
+      <div class="overlay-title clear-title">3 LEVELS DOWN!</div>
+      <div class="overlay-sub">The dealer grins. Another level?</div>
+      <div class="btn-row">
+        <button class="overlay-btn" id="btn-hit">HIT ME</button>
+        <button class="overlay-btn stop" id="btn-stop">STOP</button>
+      </div>
+    </div>
+
+    <div id="overlay-dev" class="overlay hidden">
+      <div class="overlay-title dev-title">DEVELOPMENT<br />IN PROGRESS</div>
+      <div class="overlay-sub">Level 4 is still being cooked...</div>
+      <button class="overlay-btn" id="btn-dev-back">BACK</button>
+    </div>
+
+    <div id="overlay-dealer" class="overlay hidden">
+      <div class="overlay-title fail-title dealer-title">DEALER<br />ALWAYS WINS</div>
+      <div class="overlay-sub">
+        This game: <span id="score-current">0</span> levels<br />
+        Best: <span id="score-best">0</span> levels
+      </div>
       <button class="overlay-btn" id="btn-again">PLAY AGAIN</button>
     </div>
   </div>

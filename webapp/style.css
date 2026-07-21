@@ -303,3 +303,33 @@ body {
   transform: translateY(4px);
   box-shadow: 0 1px 0 #8a4d12;
 }
+
+.btn-row {
+  display: flex;
+  gap: 18px;
+}
+
+.overlay-btn.stop {
+  background: #cf4436;
+  border-color: #5a1005;
+  box-shadow: 0 5px 0 #5a1005;
+}
+
+.overlay-btn.stop:active {
+  box-shadow: 0 1px 0 #5a1005;
+}
+
+.dev-title {
+  font-size: clamp(30px, 9vw, 48px);
+  line-height: 1.15;
+  color: #f7a11a;
+  -webkit-text-stroke: 3px #8a4d12;
+  text-shadow: 0 5px 0 #8a4d12;
+  padding: 0 12px;
+}
+
+.dealer-title {
+  font-size: clamp(32px, 10vw, 52px);
+  line-height: 1.15;
+  padding: 0 12px;
+}
