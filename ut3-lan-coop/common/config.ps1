@@ -13,6 +13,11 @@ $GameDir = ''      # напр. 'D:\Games\Unreal Tournament 3'
 # Куда UT3 пишет пользовательские конфиги/сейвы (INI: UTEngine.ini, UTGame.ini):
 $Ut3UserConfigDir = Join-Path $env:USERPROFILE 'Documents\My Games\Unreal Tournament 3\UTGame\Config'
 
+# --- ISO с игрой (устанавливается на диск один раз) ---------------------------
+# Если игра ещё не установлена, скрипт смонтирует ISO и поставит её в $GameDir.
+$Ut3IsoPath = ''                                   # явный путь к .iso (необязат.)
+$Ut3IsoDir  = Join-Path $env:USERPROFILE 'Downloads'  # где искать .iso, если путь пуст
+
 # --- Radmin VPN (виртуальная LAN между Франкфуртом и Красногорском) -----------
 # Имя и пароль ОДНОЙ общей сети — одинаковые у хоста и клиента.
 $RadminNetworkName  = 'ut3-coop'

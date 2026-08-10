@@ -17,11 +17,15 @@ set COMMON=%DIR%common
 if not exist "%COMMON%\config.ps1" set COMMON=%DIR%..\common
 set PS=powershell -NoProfile -ExecutionPolicy Bypass -File
 
-echo ===^> [1/2] Radmin VPN
+echo ===^> [1/3] Radmin VPN
 %PS% "%COMMON%\radmin.ps1"
 if errorlevel 1 goto :err
 
-echo ===^> [2/2] Брандмауэр + запуск LAN-сервера с ботами
+echo ===^> [2/3] Установка UT3 из ISO (пропустится, если игра уже стоит)
+%PS% "%COMMON%\install-from-iso.ps1"
+if errorlevel 1 goto :err
+
+echo ===^> [3/3] Брандмауэр + запуск LAN-сервера с ботами
 %PS% "%DIR%host-game.ps1"
 if errorlevel 1 goto :err
 
