@@ -1,23 +1,32 @@
 # client/join-game.ps1
-# Запускает UT3 у второго игрока (Красногорск) и подключает к хосту.
-#   .\join-game.ps1 -HostIp 26.x.x.x   — прямое подключение по IP хоста.
-#   .\join-game.ps1                     — просто запуск: искать сервер во вкладке LAN.
+# Запускает UT3 у второго игрока (Красногорск) и подключает к серверу хоста.
+#   .\join-game.ps1 -HostIp 26.x.x.x         — подключение по Radmin-IP хоста.
+#   .\join-game.ps1 -HostIp 26.x.x.x -Port 7777
+#   .\join-game.ps1                          — просто запуск: искать во вкладке LAN.
 
-param([string]$HostIp)
+param(
+    [string]$HostIp,
+    [int]$Port
+)
 
 $ErrorActionPreference = 'Stop'
 $common = Join-Path $PSScriptRoot 'common'
 if (-not (Test-Path (Join-Path $common 'config.ps1'))) { $common = Join-Path $PSScriptRoot '..\common' }
 . (Join-Path $common 'config.ps1')
 
+if (-not $Port) { $Port = $Ut3ServerPort }
+
 $exe = Get-Ut3Exe
-if (-not $exe) { throw "UT3 не найден. Сначала запустите установку (deploy-client.bat)." }
+if (-not $exe) {
+    throw "Не найден Binaries\UT3.exe. Впишите папку игры в `$GameDir внутри common\config.ps1."
+}
+$workDir = Split-Path $exe
 
 if ($HostIp) {
-    Write-Step "Подключаюсь к хосту $HostIp ..."
-    Start-Process -FilePath $exe -ArgumentList @($HostIp) -WorkingDirectory (Split-Path $exe)
+    Write-Step "Подключаюсь к серверу $HostIp`:$Port ..."
+    Start-Process -FilePath $exe -ArgumentList "$HostIp`:$Port" -WorkingDirectory $workDir
 } else {
     Write-Step "Запускаю UT3. Найдите сервер во вкладке LAN (Join Game -> LAN)."
-    Write-Host  "    Если хост не виден — откройте консоль (~) и введите:  open <IP-хоста>"
-    Start-Process -FilePath $exe -WorkingDirectory (Split-Path $exe)
+    Write-Host  "    Если хост не виден — консоль (~):  open <IP-хоста>:$Port"
+    Start-Process -FilePath $exe -WorkingDirectory $workDir
 }
